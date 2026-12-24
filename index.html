@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THAPASVII Numerology Studio</title>
+<style>
+body{margin:0;background:#101018;color:#f7e8c2;font-family:Arial,sans-serif;padding:20px}
+main{max-width:600px;margin:auto}
+h1{color:#d9ae55;text-align:center}
+p{text-align:center}
+input,button,select{width:100%;padding:14px;margin:8px 0;box-sizing:border-box;border-radius:8px;font-size:16px}
+input,select{background:#fff;color:#222;border:1px solid #aaa}
+button{background:#c49a45;color:#111;font-weight:bold;border:0}
+.card{background:#20202b;padding:18px;border:1px solid #b18b43;border-radius:12px;margin-top:15px}
+.result{font-size:18px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cell{background:#302b25;padding:18px;text-align:center;border-radius:8px;font-size:22px}
+small{color:#bdb5a3}
+</style>
+</head>
+<body>
+<main>
+<h1>✦ THAPASVII ✦</h1>
+<p>NUMEROLOGY STUDIO</p>
+<div class="card">
+<h3>Personal Numerology Report</h3>
+<label>Name / పేరు</label>
+<input id="name" placeholder="Enter your name">
+<label>Date of Birth / పుట్టిన తేదీ</label>
+<input id="dob" type="date">
+<label>Mobile Number / మొబైల్ నంబర్</label>
+<input id="mobile" type="tel" placeholder="Mobile number">
+<label>Language / భాష</label>
+<select id="lang">
+<option value="both">Telugu + English</option>
+<option value="en">English</option>
+<option value="te">తెలుగు</option>
+</select>
+<button onclick="calculate()">GENERATE REPORT</button>
+</div>
+<div id="output"></div>
+</main>
+<script>
+function sumDigits(s){
+ return String(s).replace(/\D/g,'').split('').reduce((a,b)=>a+Number(b),0);
+}
+function reduce(n){
+ while(n>9 && n!==11 && n!==22 && n!==33)
+ n=String(n).split('').reduce((a,b)=>a+Number(b),0);
+ return n;
+}
+function calculate(){
+ const name=document.getElementById('name').value.trim();
+ const dob=document.getElementById('dob').value;
+ const mobile=document.getElementById('mobile').value;
+ const lang=document.getElementById('lang').value;
+ if(!name||!dob){alert('Please enter name and date of birth');return;}
+ const parts=dob.split('-');
+ const date=parts[2],month=parts[1],year=parts[0];
+ const birth=reduce(sumDigits(date));
+ const destiny=reduce(sumDigits(date+month+year));
+ const phone=sumDigits(mobile);
+ const phoneCore=reduce(phone);
+ const digits=(date+month+year+mobile).replace(/0/g,'').split('');
+ const counts={};
+ digits.forEach(d=>counts[d]=(counts[d]||0)+1);
+ const nums=['4','9','2','3','5','7','8','1','6'];
+ const grid=nums.map(n=>`<div class="cell">${n}<br><small>${n==='0'?'':(counts[n]||'—')}</small></div>`).join('');
+ let te=lang!=='en',en=lang!=='te';
+ let html=`<div class="card"><h2>${name}</h2>
+ <div class="result">`;
+ if(te)html+=`జన్మ సంఖ్య: <b>${birth}</b><br>విధి సంఖ్య: <b>${destiny}</b><br>మొబైల్ మొత్తం: <b>${phone}</b><br>మొబైల్ మూల సంఖ్య: <b>${phoneCore}</b><br>`;
+ if(en)html+=`Birth Number: <b>${birth}</b><br>Destiny Number: <b>${destiny}</b><br>Mobile Total: <b>${phone}</b><br>Mobile Core: <b>${phoneCore}</b><br>`;
+ html+=`</div><h3>Lo Shu Grid – DOB + Mobile</h3><div class="grid">${grid}</div>
+ <p><small>Traditional numerology interpretation. For reflection and entertainment, not scientific prediction.</small></p>
+ <button onclick="window.print()">PRINT / SAVE PDF</button></div>`;
+ document.getElementById('output').innerHTML=html;
+}
+</script>
+</body>
+</html>
