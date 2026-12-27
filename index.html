@@ -1,16 +1,44 @@
-✦ THAPASVII ✦
-ADVANCED NUMEROLOGY STUDIO
-Telugu • English
-Personal Profile / వ్యక్తిగత వివరాలు
-Full Name / పూర్తి పేరు
-Date of Birth / పుట్టిన తేదీ
-Mobile Number / మొబైల్
-Report Language
-Telugu + EnglishతెలుగుEnglish
-Analysis Year
-Compatibility / అనుకూలత (Optional)
-Second Person Name
-Second Person Date of Birth
-GENERATE COMPLETE REPORTCLEAR
-
-Traditional numerology is belief-based and intended for reflection/entertainment, not scientific prediction or professional advice.
+<!doctype html>
+<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171720"><title>THAPASVII Numerology Studio</title>
+<style>
+:root{--bg:#101018;--panel:#20202b;--gold:#d9ae55;--cream:#f7e8c2;--muted:#bdb5a3}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.6 Arial,"Noto Sans Telugu",sans-serif;padding:16px}main{max-width:900px;margin:auto}header{text-align:center;padding:12px}h1,h2,h3{color:var(--gold)}h1{letter-spacing:2px}.card{background:var(--panel);border:1px solid #8d6b31;border-radius:14px;padding:18px;margin:14px 0}label{display:block;font-weight:bold;margin:12px 0 4px}input,select,button{width:100%;padding:13px;margin:5px 0;border-radius:9px;font-size:16px}input,select{background:white;color:#222;border:1px solid #aaa}button{background:var(--gold);color:#171717;font-weight:bold;border:0;cursor:pointer}.secondary{background:#39343a;color:var(--cream);border:1px solid #8d6b31}.row,.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}.stat,.cell{background:#302b25;padding:13px;border-radius:9px;text-align:center}.stat b{display:block;color:var(--gold);font-size:25px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:430px}.cell{font-size:24px}.cell small,small,.muted{color:var(--muted)}.cell small{display:block;font-size:16px}.section{border-top:1px solid #51452e;margin-top:16px;padding-top:10px}.note{text-align:center;color:var(--muted);font-size:13px}@media(max-width:600px){.row,.two{grid-template-columns:1fr}body{padding:9px}.card{padding:13px}}@media print{body{background:white;color:#111;padding:0}.card{background:white;color:#111;box-shadow:none;break-inside:avoid}h1,h2,h3,.stat b{color:#805b12}.stat,.cell{background:#f4f0e8;color:#111}small,.muted{color:#444}form,button,header p{display:none!important}}
+</style></head><body><main>
+<header><h1>✦ THAPASVII ✦</h1><p>ADVANCED NUMEROLOGY STUDIO</p>Telugu • English</header>
+<form id="form" class="card" onsubmit="event.preventDefault();generate()"><h2>Personal Profile / వ్యక్తిగత వివరాలు</h2>
+<label>Full Name / పూర్తి పేరు</label><input id="name" required placeholder="Enter full name">
+<div class="row"><div><label>Date of Birth / పుట్టిన తేదీ</label><input id="dob" type="date" required></div><div><label>Mobile Number / మొబైల్</label><input id="mobile" inputmode="numeric" placeholder="Optional"></div></div>
+<div class="row"><div><label>Report Language</label><select id="lang"><option value="both">Telugu + English</option><option value="te">తెలుగు</option><option value="en">English</option></select></div><div><label>Analysis Year</label><input id="year" type="number" min="1900" max="2200"></div></div>
+<div class="section"><h3>Compatibility / అనుకూలత (Optional)</h3><label>Second Person Name</label><input id="name2" placeholder="Optional"><label>Second Person Date of Birth</label><input id="dob2" type="date"></div>
+<button type="submit">GENERATE COMPLETE REPORT</button><button type="button" class="secondary" onclick="document.getElementById('form').reset();document.getElementById('out').innerHTML='';">CLEAR</button></form>
+<div id="out"></div><p class="note">Traditional numerology is belief-based and intended for reflection/entertainment, not scientific prediction or professional advice.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id),sum=s=>String(s||'').replace(/\\D/g,'').split('').reduce((a,b)=>a+ +b,0);
+function red(n,master=true){while(n>9&&!(master&&[11,22,33].includes(n)))n=sum(n);return n}
+function birth(d){return red(+d.slice(8,10),false)}function destiny(d){return red(sum(d.replaceAll('-','')))}
+const ch={A:1,I:1,J:1,Q:1,Y:1,B:2,K:2,R:2,C:3,G:3,L:3,S:3,D:4,M:4,T:4,E:5,H:5,N:5,X:5,U:6,V:6,W:6,O:7,Z:7,F:8,P:8};
+const py={A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+function nameSum(s,map){return [...s.toUpperCase()].filter(c=>map[c]).reduce((a,c)=>a+map[c],0)}
+const meanings={1:['నాయకత్వం, స్వతంత్రత','Leadership and initiative'],2:['సహకారం, సున్నితత్వం','Cooperation and sensitivity'],3:['సృజనాత్మకత, వ్యక్తీకరణ','Creativity and expression'],4:['క్రమశిక్షణ, స్థిరత్వం','Discipline and structure'],5:['మార్పులకు అనుకూలత, సంభాషణ','Adaptability and communication'],6:['బాధ్యత, ప్రేమ, సామరస్యం','Responsibility and harmony'],7:['అధ్యయనం, అంతర్ముఖ పరిశీలన','Study and introspection'],8:['నిర్వహణ, పట్టుదల','Management and persistence'],9:['ధైర్యం, కరుణ','Courage and compassion'],11:['అంతర్దృష్టి, ప్రేరణ','Intuition and inspiration'],22:['దీర్ఘకాల దృష్టి, నిర్మాణం','Long-term vision and building'],33:['సేవ, బోధన, కరుణ','Service and compassion']};
+function meaning(n,l){let a=meanings[n]||meanings[red(n,false)];return l==='te'?a[0]:l==='en'?a[1]:a[0]+' / '+a[1]}
+function planet(n){return ({1:'Sun / సూర్యుడు',2:'Moon / చంద్రుడు',3:'Jupiter / గురుడు',4:'Rahu / రాహు (సంప్రదాయ అనుసంధానం)',5:'Mercury / బుధుడు',6:'Venus / శుక్రుడు',7:'Ketu / కేతు (సంప్రదాయ అనుసంధానం)',8:'Saturn / శని',9:'Mars / కుజుడు'})[n]||'Master Number'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function section(t,b){return `<div class="section"><h3>${t}</h3>${b}</div>`}
+function generate(){
+let n=$('name').value.trim(),d=$('dob').value,m=$('mobile').value,l=$('lang').value,y=+$('year').value||new Date().getFullYear();if(!n||!d){alert('Enter name and date of birth');return}
+let bn=birth(d),dn=destiny(d),ct=nameSum(n,ch),pt=nameSum(n,py),cc=red(ct),pc=red(pt),mt=m?sum(m):0,mc=m?red(mt):'—',parts=d.split('-'),pn=red(sum(parts[2]+parts[1]+y),false);
+let digits=(d.replaceAll('-','')+m).replace(/0/g,'').split(''),counts={};digits.forEach(x=>counts[x]=(counts[x]||0)+1);let order=['4','9','2','3','5','7','8','1','6'];
+let grid=`<div class="grid">${order.map(x=>`<div class="cell">${x}<small>${counts[x]||'—'}</small></div>`).join('')}</div><small>DOB + mobile digits; zero omitted.</small>`;
+let out=`<div class="card" id="report"><h2>${esc(n)}</h2><p class="muted">${d} • ${y} • THAPASVII</p><div class="stats">
+<div class="stat"><b>${bn}</b>Birth Number</div><div class="stat"><b>${dn}</b>Destiny Number</div><div class="stat"><b>${ct} → ${cc}</b>Chaldean Name</div><div class="stat"><b>${pt} → ${pc}</b>Pythagorean Name</div><div class="stat"><b>${m?mt+' → '+mc:'—'}</b>Mobile Number</div><div class="stat"><b>${pn}</b>Personal Year ${y}</div></div>`;
+out+=section('1. Lo Shu Grid – DOB + Mobile',grid);
+out+=section('2. Chaldean Numerology',`<p>Name total: <b>${ct} → ${cc}</b></p><p>${meaning(cc,l)}</p><small>Traditional Chaldean letter mapping; spelling/transliteration affects the result.</small>`);
+out+=section('3. Pythagorean Numerology',`<p>Name total: <b>${pt} → ${pc}</b></p><p>${meaning(pc,l)}</p>`);
+out+=section('4. Vedic Numerology',`<p>Birth/Psychic Number: <b>${bn}</b> — ${planet(bn)}</p><p>Destiny Number: <b>${dn}</b> — ${planet(dn)}</p><p>${l==='en'?'Traditionally, the birth number is associated with temperament and the destiny number with broader life themes.':'సంప్రదాయంగా జన్మ సంఖ్యను స్వభావంతో, విధి సంఖ్యను విస్తృత జీవిత ధోరణులతో అనుసంధానిస్తారు.'}</p>`);
+out+=section('5. Name & Mobile Numerology',`<p>Chaldean: ${ct} → ${cc}; Pythagorean: ${pt} → ${pc}</p><p>Mobile total: ${m?mt+' → '+mc:'Not entered'}</p>${m?'<p>'+meaning(mc,l)+'</p>':''}`);
+out+=section('6. Personal Year',`<p>${y} Personal Year: <b>${pn}</b></p><p>${meaning(pn,l)}</p><small>Interpretive theme, not a guaranteed forecast.</small>`);
+let d2=$('dob2').value;if(d2){let b2=birth(d2),f2=destiny(d2),score=Math.round(((10-Math.min(9,Math.abs(bn-b2)))*5+(10-Math.min(9,Math.abs(dn-f2)))*5));out+=section('7. Compatibility – Numerology comparison',`<p>${esc(n)}: Birth ${bn}, Destiny ${dn}</p><p>${esc($('name2').value||'Second person')}: Birth ${b2}, Destiny ${f2}</p><p>Simple number-distance indicator: <b>${score}/100</b></p><small>This is a simple comparison of number distances only. It cannot measure relationship quality or predict compatibility.</small>`)}
+out+=section('Practical Reflection',`<ul><li>Use interpretations as prompts for self-reflection.</li><li>Do not base financial, medical, legal or relationship decisions only on numerology.</li><li>Check official documents before changing name spelling.</li></ul><button onclick="window.print()">PRINT / SAVE PDF</button></div>`);$('out').innerHTML=out;$('report').scrollIntoView({behavior:'smooth'});
+}
+$('year').value=new Date().getFullYear();
+</script></body></html>
