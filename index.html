@@ -1,15 +1,97 @@
-✦ THAPASVII ✦
-PREMIUM NUMEROLOGY STUDIO
-Traditional systems • Detailed personal reflection • తెలుగు + English
-Personal Profile / వ్యక్తిగత వివరాలు
-Full Name (English spelling) / పూర్తి పేరు
-Date of Birth / పుట్టిన తేదీ
-Mobile Number (optional) / మొబైల్
-Report Language
-తెలుగు + EnglishతెలుగుEnglish
-Analysis Year
-Second Person Name (optional)
-Second Person DOB (optional)
-పేరు లెక్కలు English spelling ఆధారంగా ఉంటాయి. అధికారిక పేరు మార్పుకు ముందు పత్రాలను తప్పనిసరిగా పరిశీలించండి.
-Generate Complete Report
-Print / Save PDF
+<!doctype html>
+<html lang="te">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THAPASVII Premium Numerology Studio</title>
+<style>
+:root{--bg:#101017;--panel:#20202a;--gold:#d6b15e;--cream:#f4e8c5;--muted:#b9b4a5;--line:#79612d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans Telugu",Arial,sans-serif;line-height:1.65}
+header{text-align:center;padding:34px 16px 22px}header h1{color:var(--gold);letter-spacing:5px;margin:0;font-size:30px}header .sub{letter-spacing:2px;color:#dfcc98;font-size:17px;margin-top:8px}
+main{max-width:980px;margin:auto;padding:0 14px 50px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+h2{color:var(--gold);font-size:23px;margin:0 0 15px}h3{color:var(--gold);font-size:18px;margin:20px 0 8px}.hint{color:var(--muted);font-size:13px}
+label{display:block;font-weight:650;margin:14px 0 6px}input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #aaa;background:#fff;color:#171717;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:10px;padding:14px 20px;font-size:16px;font-weight:700;cursor:pointer;background:var(--gold);color:#17130a}.secondary{background:#39333a;color:var(--cream);border:1px solid var(--line)}
+#report{display:none;background:#fff;color:#222;border-radius:14px;padding:24px;margin-top:22px}#report h2,#report h3{color:#795817}#report p{margin:8px 0}#report .section{border-bottom:1px solid #c8c1b2;padding:12px 0;break-inside:avoid}.metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.metric{border:1px solid #d8c9a2;padding:10px;text-align:center;border-radius:8px}.metric b{display:block;color:#795817;font-size:23px}.lo{display:grid;grid-template-columns:repeat(3,1fr);max-width:330px;gap:5px;margin:12px 0}.lo div{border:1px solid #aaa;text-align:center;padding:10px;font-size:20px}.lo small{display:block;font-size:12px;color:#555}.report-note{font-size:12px;color:#555;margin-top:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:25px}.panel{padding:16px}#report{padding:14px}.metricrow{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:#fff;color:#222}header,.panel,.actions,.no-print{display:none!important}main{max-width:none;padding:0}#report{display:block!important;border:0;padding:0;margin:0}#report .section{break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+<header><h1>✦ THAPASVII ✦</h1><div class="sub">PREMIUM NUMEROLOGY STUDIO</div><p>Traditional systems • Detailed personal reflection • తెలుగు + English</p></header>
+<main>
+<section class="panel no-print">
+<h2>Personal Profile / వ్యక్తిగత వివరాలు</h2>
+<div class="grid">
+<div><label>Full Name (English spelling) / పూర్తి పేరు</label><input id="name" placeholder="Enter full name in English spelling"></div>
+<div><label>Date of Birth / పుట్టిన తేదీ</label><input id="dob" type="date"></div>
+<div><label>Mobile Number (optional) / మొబైల్</label><input id="mobile" inputmode="numeric" placeholder="Digits only"></div>
+<div><label>Report Language</label><select id="lang"><option value="both">తెలుగు + English</option><option value="te">తెలుగు</option><option value="en">English</option></select></div>
+<div><label>Analysis Year</label><input id="year" type="number" min="1900" max="2200"></div>
+<div><label>Second Person Name (optional)</label><input id="name2" placeholder="For comparison"></div>
+<div><label>Second Person DOB (optional)</label><input id="dob2" type="date"></div>
+</div>
+<p class="hint">పేరు లెక్కలు English spelling ఆధారంగా ఉంటాయి. అధికారిక పేరు మార్పుకు ముందు పత్రాలను తప్పనిసరిగా పరిశీలించండి.</p>
+<div class="actions"><button onclick="generate()">Generate Complete Report</button><button class="secondary" onclick="window.print()">Print / Save PDF</button></div>
+</section>
+<div id="report"></div>
+</main>
+<script>
+const meanings={
+1:{planet:"Sun / సూర్యుడు",title:"Leadership, initiative and identity",te:"స్వతంత్ర ఆలోచన, ముందడుగు, నాయకత్వం, ఆత్మవిశ్వాసం ఈ సంఖ్యకు ప్రతీకలుగా భావిస్తారు. మీ ఆలోచనను స్పష్టంగా చెప్పడం, బాధ్యత తీసుకోవడం బలం. అయితే తొందరపాటు, మొండితనం, అన్నీ మీరే చేయాలనే ఒత్తిడిని గమనించండి.",en:"Traditionally associated with initiative, independence, leadership and visibility. Strengths include decisiveness and originality. Watch for impatience, rigidity or taking on everything alone.",action:"ఒక ముఖ్యమైన లక్ష్యాన్ని ఎంచుకుని వారానికి మూడు చిన్న పనులుగా విభజించండి. వినే అలవాటు, బృంద సహకారం పెంచుకోండి."},
+2:{planet:"Moon / చంద్రుడు",title:"Cooperation, sensitivity and balance",te:"సహకారం, సున్నితత్వం, సంబంధాల పట్ల శ్రద్ధ, సమన్వయం ఈ సంఖ్యతో అనుసంధానిస్తారు. ఇతరుల భావాలను అర్థం చేసుకోవడం బలం. నిర్ణయాల్లో ఆలస్యం, అతిగా ఆలోచించడం, ఇతరుల అభిప్రాయాలపై ఆధారపడటం తగ్గించండి.",en:"Linked in traditional readings with diplomacy, receptivity, intuition and partnership. Balance empathy with boundaries and timely decisions.",action:"రోజుకు ఒక నిర్ణయాన్ని నిర్ణీత సమయంలో తీసుకోండి. అవసరమైనప్పుడు మర్యాదగా 'లేదు' అని చెప్పడం సాధన చేయండి."},
+3:{planet:"Jupiter / గురుడు",title:"Expression, learning and creativity",te:"సృజనాత్మకత, మాటతీరు, బోధన, జ్ఞాన విస్తరణకు ప్రతీక. మీ ఆలోచనలను ఇతరులకు చేరవేయడం బలం. పనులను మధ్యలో వదలడం, ఎక్కువ హామీలు ఇవ్వడం, దృష్టి చెదరడం గమనించాలి.",en:"Associated with expression, learning, optimism and creativity. Develop follow-through so ideas become finished work.",action:"ప్రతి వారం ఒక రచన, వీడియో లేదా చిన్న ప్రదర్శన పూర్తి చేయండి. ప్రారంభించిన పనికి ముగింపు తేదీ పెట్టండి."},
+4:{planet:"Rahu / రాహు (traditional association varies)",title:"Structure, discipline and practical effort",te:"క్రమశిక్షణ, వ్యవస్థ, కష్టపడి నిర్మించడం, భిన్నంగా ఆలోచించడం వంటి అంశాలతో అనుసంధానిస్తారు. పద్ధతిగా పని చేయడం బలం. కఠినత్వం, మార్పును అంగీకరించకపోవడం, అనవసర ఒత్తిడిని గమనించండి.",en:"Often read as practical, unconventional and system-building energy. Consistency is useful; avoid becoming inflexible.",action:"రోజువారీ పనులకు సరళమైన చెక్‌లిస్ట్ తయారు చేసి వారాంతంలో సమీక్షించండి."},
+5:{planet:"Mercury / బుధుడు",title:"Communication, adaptability and movement",te:"సంభాషణ, వ్యాపార తెలివి, అనుకూలత, కొత్త అనుభవాలపై ఆసక్తి ఈ సంఖ్యకు ప్రతీకలు. వేగంగా నేర్చుకోవడం బలం. తొందరపాటు, ఒకేసారి ఎన్నో పనులు మొదలుపెట్టడం తగ్గించండి.",en:"Traditionally linked to communication, versatility, curiosity and trade. Focus helps prevent scattered effort.",action:"ఒకేసారి రెండు ప్రధాన పనులకే ప్రాధాన్యత ఇవ్వండి. ఖర్చులు, నిర్ణయాలు రాసి ఉంచండి."},
+6:{planet:"Venus / శుక్రుడు",title:"Care, responsibility and harmony",te:"కుటుంబం, బాధ్యత, అందం, సేవ, సమతుల్యతకు ప్రతీక. ఇతరులను చూసుకోవడం బలం. అందరి సమస్యలను మీరే పరిష్కరించాలనే భావన, ఖర్చుల్లో అతిగా వెళ్లడం గమనించండి.",en:"Associated with care, beauty, responsibility and harmony. Keep healthy boundaries and balance giving with self-care.",action:"కుటుంబం/పని బాధ్యతలను పంచుకోండి. వారానికి కొంత సమయాన్ని మీ అభివృద్ధికి కేటాయించండి."},
+7:{planet:"Ketu / కేతు",title:"Study, reflection and inner inquiry",te:"పరిశీలన, పరిశోధన, ఆధ్యాత్మిక ఆసక్తి, లోతైన ఆలోచనలకు ప్రతీక. విషయాలను లోతుగా అర్థం చేసుకోవడం బలం. ఒంటరితనం, అతిగా అనుమానించడం, ఆలోచనల్లోనే ఉండిపోవడం తగ్గించండి.",en:"Traditionally connected with analysis, introspection, research and spirituality. Share insights and stay connected with practical life.",action:"రోజుకు 15 నిమిషాలు చదవండి లేదా ధ్యానం చేయండి; నేర్చుకున్నదాన్ని ఒకరితో పంచుకోండి."},
+8:{planet:"Saturn / శని",title:"Endurance, responsibility and long-term building",te:"సహనం, క్రమశిక్షణ, బాధ్యత, దీర్ఘకాలిక కృషికి ప్రతీక. కష్టాల్లో నిలబడటం బలం. ఫలితాలు ఆలస్యమవుతున్నాయనే నిరుత్సాహం, పని-విశ్రాంతి అసమతుల్యత గమనించండి.",en:"Often associated with persistence, accountability, management and long-term effort. Build steadily rather than expecting instant outcomes.",action:"ఆర్థిక/పని లక్ష్యాలకు నెలవారీ ప్రణాళిక, వారపు సమీక్ష పెట్టుకోండి. విశ్రాంతిని కూడా షెడ్యూల్ చేయండి."},
+9:{planet:"Mars / కుజుడు",title:"Courage, compassion and completion",te:"ధైర్యం, సేవాభావం, ఉత్సాహం, ఒక దశను పూర్తి చేసి ముందుకు వెళ్లడం ఈ సంఖ్యకు ప్రతీక. ఇతరులకు తోడ్పడటం బలం. ఆవేశం, త్వరగా స్పందించడం, పాత విషయాలను వదలలేకపోవడం గమనించండి.",en:"Linked with courage, compassion, idealism and completion. Direct strong energy into constructive service and measured action.",action:"ప్రతిస్పందించే ముందు కొద్దిసేపు ఆగండి. ఒక అసంపూర్ణ పనిని పూర్తి చేసి తర్వాత కొత్తది ప్రారంభించండి."}
+};
+const reduce=n=>{while(n>9){n=String(n).split('').reduce((a,b)=>a+Number(b),0)}return n};
+const digits=s=>(String(s||'').match(/[1-9]/g)||[]).map(Number);
+const ch={A:1,I:1,J:1,Q:1,Y:1,B:2,K:2,R:2,C:3,G:3,L:3,S:3,D:4,M:4,T:4,E:5,H:5,N:5,X:5,U:6,V:6,W:6,O:7,Z:7,F:8,P:8};
+const py={A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+const total=(s,map)=>[...String(s||'').toUpperCase()].reduce((a,c)=>a+(map[c]||0),0);
+const vowels='AEIOU';
+function numText(n){return meanings[n]||meanings[1]}
+function dobNums(d){let p=d.split('-').map(Number);return {birth:reduce(p[2]),destiny:reduce((d.replaceAll('-','').split('').reduce((a,b)=>a+Number(b),0))),all:d.replaceAll('-','').split('').map(Number)}}
+function block(title,body){return `<div class="section"><h3>${title}</h3>${body}</div>`}
+function generate(){
+ const name=document.getElementById('name').value.trim(),dob=document.getElementById('dob').value;
+ if(!name||!dob){alert('పేరు మరియు పుట్టిన తేదీ నమోదు చేయండి.');return}
+ const year=Number(document.getElementById('year').value)||new Date().getFullYear(), mobile=document.getElementById('mobile').value.replace(/\D/g,'');
+ const d=dobNums(dob), c=total(name,ch), p=total(name,py), soul=reduce(total([...name.toUpperCase()].filter(x=>vowels.includes(x)).join(''),py)), personality=reduce(total([...name.toUpperCase()].filter(x=>/[A-Z]/.test(x)&&!vowels.includes(x)).join(''),py)), expression=reduce(p);
+ const personal=reduce(Number(dob.slice(5,7))+Number(dob.slice(8,10))+year);
+ const pm=reduce(Number(dob.slice(5,7))+Number(dob.slice(8,10))+year%100);
+ const all=[...d.all,...digits(mobile)],counts={};all.forEach(x=>counts[x]=(counts[x]||0)+1);
+ const missing=[1,2,3,4,5,6,7,8,9].filter(x=>!counts[x]);
+ const grid=[4,9,2,3,5,7,8,1,6].map(x=>`<div>${x}<small>${counts[x]||'—'} occurrence(s)</small></div>`).join('');
+ const chn=reduce(c), mobtotal=mobile?reduce(digits(mobile).reduce((a,b)=>a+b,0)):null;
+ const y=meanings[personal], bn=meanings[d.birth], dn=meanings[d.destiny], sn=meanings[soul], en=meanings[expression], pn=meanings[personality];
+ const lines=(m)=>`<p><b>${m.title}</b></p><p>${m.te}</p><p><b>English:</b> ${m.en}</p><p><b>Practical step:</b> ${m.action}</p>`;
+ let html=`<h2>THAPASVII — Personal Numerology Report</h2><p><b>${name.toUpperCase()}</b> • DOB: ${dob} • Analysis year: ${year}</p><p>ఈ రిపోర్ట్ సంప్రదాయ సంఖ్యాశాస్త్ర పద్ధతుల ఆధారంగా రూపొందించిన ఆత్మపరిశీలన సాధనం మాత్రమే.</p>
+ <div class="metricrow"><div class="metric"><b>${d.birth}</b>Birth / Psychic</div><div class="metric"><b>${d.destiny}</b>Destiny</div><div class="metric"><b>${chn}</b>Chaldean Name</div><div class="metric"><b>${expression}</b>Expression</div><div class="metric"><b>${soul}</b>Soul Urge</div><div class="metric"><b>${personality}</b>Personality</div><div class="metric"><b>${personal}</b>Personal Year</div><div class="metric"><b>${pm}</b>Personal Month</div></div>`;
+ html+=block('1. Birth / Psychic Number — '+d.birth+' • '+bn.planet,lines(bn));
+ html+=block('2. Destiny / Life Path Number — '+d.destiny+' • '+dn.planet,lines(dn));
+ html+=block('3. Chaldean Name Numerology — '+c+' → '+chn,`<p>Letter total: ${c}; reduced number: ${chn}. Traditional Chaldean mapping is used. ${lines(meanings[chn])}</p><p class="hint">పేరు spelling మారితే మొత్తం మారవచ్చు. ఇది వ్యక్తిత్వానికి శాస్త్రీయ నిర్ధారణ కాదు.</p>`);
+ html+=block('4. Pythagorean Expression Number — '+p+' → '+expression,`<p>పూర్తి పేరులోని అక్షరాల మొత్తం: ${p}. ${lines(en)}`);
+ html+=block('5. Soul Urge / Heart’s Desire — '+soul,`<p>పేరులోని vowels ఆధారంగా: ${lines(sn)}`);
+ html+=block('6. Personality Number — '+personality,`<p>పేరులోని consonants ఆధారంగా: ${lines(pn)}`);
+ html+=block('7. Lo Shu Grid — DOB + Mobile',`<p>Gridలో ప్రతి సంఖ్య ఎన్ని సార్లు వచ్చిందో చూపిస్తుంది. 0 సంప్రదాయ Lo Shu gridలో లెక్కించబడదు.</p><div class="lo">${grid}</div><p><b>Missing numbers:</b> ${missing.length?missing.join(', '):'None'}</p>${missing.map(n=>`<p><b>Missing ${n}:</b> ${meanings[n].te} Suggested practice: ${meanings[n].action}</p>`).join('')}<p><b>Repeated numbers:</b> ${[1,2,3,4,5,6,7,8,9].filter(n=>(counts[n]||0)>1).map(n=>`${n} (${counts[n]})`).join(', ')||'None'} — repetition is interpreted symbolically, not as a proven trait.</p>`);
+ html+=block('8. Mobile Number Reflection',mobile?`<p>Digits total: ${digits(mobile).reduce((a,b)=>a+b,0)} → ${mobtotal}. ${lines(meanings[mobtotal])}<p>మొబైల్ సంఖ్యను శుభం/అశుభం అని నిర్ణయించడానికి శాస్త్రీయ ఆధారం లేదు. అవసరం, సౌలభ్యం, ఖర్చు ఆధారంగా మాత్రమే నంబర్ ఎంచుకోండి.</p>`:'<p>మొబైల్ నంబర్ ఇవ్వలేదు. ఈ విభాగం పూర్తి చేయాలంటే తరువాత నమోదు చేయవచ్చు.</p>');
+ html+=block(`9. Personal Year ${year} — ${personal}`,lines(y)+`<p>ఈ సంవత్సరానికి ఒక సాధారణ reflection theme మాత్రమే. ఇది భవిష్యత్తు హామీ కాదు.</p>`);
+ html+=block(`10. Personal Month — ${pm}`,`<p>ఈ నెలను క్రమబద్ధమైన చర్యలు, ప్రాధాన్యతల సమీక్ష, చిన్న లక్ష్యాల అమలుకు ఉపయోగించండి. Personal Month లెక్కింపు: birth month + birth day + analysis year digits/month cycle (ఈ సాధనంలో సంవత్సర సంఖ్య ఆధారంగా సాధారణీకరించిన సూచిక).</p>`);
+ html+=block('11. Compound Number Note',`<p>Chaldean total ${c}, Pythagorean total ${p}. సంప్రదాయ పద్ధతుల్లో compound totals‌కు వేర్వేరు పాఠశాలలు వేర్వేరు అర్థాలు ఇస్తాయి. ఈ నివేదిక ప్రధానంగా reduced root number‌ను వివరిస్తుంది; compound number‌ను ఖచ్చితమైన విధి నిర్ణయంగా పరిగణించవద్దు.</p>`);
+ html+=block('12. Strengths to Develop',`<ul><li>మీ Birth number బలాన్ని రోజువారీ అలవాటుగా మార్చండి: ${bn.action}</li><li>Destiny number సూచించే అభివృద్ధి అంశం: ${dn.action}</li><li>Name number సూచించే వ్యక్తీకరణ: ${meanings[chn].action}</li><li>వారానికి ఒకసారి మీ పురోగతిని రాసుకోండి.</li></ul>`);
+ html+=block('13. 30-Day Practical Development Plan',`<ol><li><b>Days 1–7:</b> ఒక ప్రధాన లక్ష్యాన్ని ఎంచుకోండి. రోజూ 20 నిమిషాలు దానిపై పని చేయండి.</li><li><b>Days 8–14:</b> మీకు అవసరమైన నైపుణ్యంపై రోజూ 20 నిమిషాలు నేర్చుకోండి.</li><li><b>Days 15–21:</b> నేర్చుకున్నదాన్ని చిన్న పనిగా అమలు చేసి ఫలితాన్ని నమోదు చేయండి.</li><li><b>Days 22–30:</b> ఏది పనిచేసింది, ఏది మార్చాలి అని సమీక్షించి వచ్చే నెల ప్రణాళిక రూపొందించండి.</li></ol>`);
+ html+=block('14. Personal Reflection Questions',`<ol><li>నా ప్రస్తుత ముఖ్యమైన లక్ష్యం ఏమిటి?</li><li>దానికోసం ఈ వారం చేయగల చిన్న పని ఏది?</li><li>నన్ను అడ్డుకుంటున్న అలవాటు ఏది?</li><li>ఎవరితో సహకారం/సలహా తీసుకోవాలి?</li><li>30 రోజుల తర్వాత పురోగతిని ఎలా కొలుస్తాను?</li></ol>`);
+ const n2=document.getElementById('name2').value.trim(),dob2=document.getElementById('dob2').value;
+ if(n2&&dob2){let d2=dobNums(dob2);html+=block('15. Two-Person Number Comparison',`<p>${name}: Birth ${d.birth}, Destiny ${d.destiny}</p><p>${n2}: Birth ${d2.birth}, Destiny ${d2.destiny}</p><p>ఇది సంఖ్యల ఆధారంగా చేసే ప్రతీకాత్మక పోలిక మాత్రమే. సంబంధ నాణ్యతను, అనుకూలతను లేదా భవిష్యత్తును నిర్ణయించదు. పరస్పర గౌరవం, సంభాషణ, నమ్మకం ముఖ్యమైనవి.</p>`)}
+ html+=`<p class="report-note">Disclaimer: Numerology is a traditional belief-based practice, not a scientifically validated method. Do not use this report as the sole basis for medical, legal, financial, career or relationship decisions. THAPASVII • Premium Numerology Studio</p>`;
+ const r=document.getElementById('report');r.innerHTML=html;r.style.display='block';r.scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('year').value=new Date().getFullYear();
+</script>
+</body></html>
